@@ -110,8 +110,7 @@ app.get("/api/market-prices", async (req, res) => {
 
     const payload = await fetchMandi(url);
     const sourceRows = Array.isArray(payload.data) ? payload.data : [];
-    console.log("DEBUG rows:", sourceRows.length, JSON.stringify(sourceRows[0] || payload).slice(0, 600));
-
+    
     const records = sourceRows
       .filter(row =>
         String(row.state || "").toLowerCase() === "karnataka" &&
