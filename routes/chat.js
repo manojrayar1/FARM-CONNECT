@@ -26,23 +26,22 @@ router.post("/", async (req, res) => {
     });
   }
 
-  if (!process.env.XAI_API_KEY) {
+  if (!process.env.GROQ_API_KEY) {
     return res.status(503).json({
-      error: "AI chat is not configured yet. Add your xAI API key to the backend .env file."
+      error: "AI chat is not configured yet. Add your Groq API key to the backend .env file."
     });
   }
 
   try {
-    const response = await fetch("https://api.x.ai/v1/responses", {
+        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${process.env.XAI_API_KEY}`,
+        "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: process.env.XAI_MODEL || "grok-4.7",
-        store: false,
-        input: [
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+        messages: [
           {
             role: "system",
             content:
@@ -56,19 +55,13 @@ router.post("/", async (req, res) => {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("xAI API error:", data);
+      console.error("Groq API error:", data);
       return res.status(502).json({
         error: "The AI provider could not answer right now. Please try again later."
       });
     }
 
-    const reply = (data.output || [])
-      .filter(item => item.type === "message")
-      .flatMap(item => item.content || [])
-      .filter(item => item.type === "output_text")
-      .map(item => item.text)
-      .join("\n")
-      .trim();
+    const reply = (data.choices?.[0]?.message?.content || "").trim();
 
     if (!reply) {
       return res.status(502).json({
