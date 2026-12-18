@@ -585,6 +585,7 @@ body { top: 0 !important; position: static !important; }
   gap: 22px;
   box-sizing: border-box;
 }
+.owner-book-button{width:100%;margin-top:8px;border:0;border-radius:999px;padding:12px 16px;background:var(--gold);color:#203331;font-weight:800;cursor:pointer}.owner-book-button:disabled{opacity:.45;cursor:not-allowed}
 .owner-card { background: var(--white); border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border-top: 4px solid var(--green); display: flex; flex-direction: column; gap: 10px; }
 .owner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .owner-card h3 { color: var(--green); font-size: 20px; }
@@ -1310,6 +1311,56 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
   }
 }
 </style>
+
+<style id="farmconnect-agreement-styles">
+#farmconnect-agreement{width:min(1120px,100%);margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,3vw,34px) 64px;color:var(--text);font-family:inherit}
+#farmconnect-agreement .fc-ag-heading{margin:0 0 26px}
+#farmconnect-agreement .fc-ag-eyebrow{display:inline-block;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.14em;margin-bottom:9px}
+#farmconnect-agreement .fc-ag-heading h1{font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--dark-green);letter-spacing:-.035em;margin:0 0 10px}
+#farmconnect-agreement .fc-ag-heading p,#farmconnect-agreement .fc-ag-card-title>p{color:#687970;line-height:1.7;margin:0}
+#farmconnect-agreement .fc-ag-card{background:var(--white);border:1px solid var(--surface-border,#e2e9e3);border-radius:18px;padding:clamp(18px,3vw,28px);margin:18px 0;box-shadow:var(--soft-shadow,0 12px 32px rgba(23,63,53,.08))}
+#farmconnect-agreement .fc-ag-card-title{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+#farmconnect-agreement .fc-ag-card-title>div{display:flex;align-items:center;gap:12px}
+#farmconnect-agreement .fc-ag-step{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:11px;background:#edf3ee;color:var(--dark-green);font-weight:800;font-size:13px}
+#farmconnect-agreement h2{color:var(--dark-green);font-size:21px;margin:0}
+#farmconnect-agreement h3{color:var(--green);font-size:17px;margin:0 0 14px}
+#farmconnect-agreement .fc-ag-open-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+#farmconnect-agreement .fc-ag-field{min-width:0;margin:0 0 14px}
+#farmconnect-agreement label{display:block;color:#334c40;font-size:13px;font-weight:700;margin:0 0 7px}
+#farmconnect-agreement input,#farmconnect-agreement select,#farmconnect-agreement textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #d8e2da;border-radius:10px;background:#fbfdfb;color:var(--text);font:inherit;max-width:100%}
+#farmconnect-agreement textarea{min-height:100px;resize:vertical}
+#farmconnect-agreement button{min-height:44px;border:0;border-radius:999px;padding:11px 19px;background:var(--gold);color:#203331;font-weight:750;cursor:pointer;transition:transform .18s,background .18s}
+#farmconnect-agreement button:hover{background:var(--gold-light);transform:translateY(-1px)}
+#farmconnect-agreement button:disabled{opacity:.48;cursor:not-allowed;transform:none}
+#farmconnect-agreement .fc-ag-secondary{background:#edf3ee;color:var(--dark-green);border:1px solid #d5e2d8}
+#farmconnect-agreement .fc-ag-secondary:hover{background:#e0ebe2}
+#farmconnect-agreement .fc-ag-status{margin:14px 0 0;padding:12px 15px;border-radius:10px;background:#f0f4ef;color:#52645a;font-size:13px;white-space:pre-wrap}
+#farmconnect-agreement .fc-ag-hidden{display:none!important}
+#farmconnect-agreement .fc-ag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+#farmconnect-agreement .fc-ag-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#farmconnect-agreement .fc-ag-details p{margin:0;padding:12px 14px;border-radius:10px;background:#f5f8f4;color:#52645a;overflow-wrap:anywhere}
+#farmconnect-agreement .fc-ag-subsection{padding:18px 0;border-top:1px solid #e8eee8}
+#farmconnect-agreement .fc-ag-subsection:first-of-type{border-top:0}
+#farmconnect-agreement .fc-ag-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#farmconnect-agreement .fc-ag-upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#farmconnect-agreement .fc-ag-upload-box{padding:20px;border:1px solid #e1e9e1;border-radius:14px;background:#f8faf7;min-width:0}
+#farmconnect-agreement .fc-ag-upload-box p{font-size:13px;color:#687970;margin:0 0 16px}
+#farmconnect-agreement .fc-ag-upload-box input[type=file]{background:#fff;font-size:12px;margin-bottom:14px}
+#farmconnect-agreement .fc-ag-upload-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#e9f0e9;color:var(--dark-green);font-weight:800;margin-bottom:12px}
+#farmconnect-agreement .fc-ag-documents{margin-top:18px;padding-top:14px;border-top:1px solid #e8eee8;overflow-wrap:anywhere}
+#farmconnect-agreement .fc-ag-documents p{margin:8px 0}
+#farmconnect-agreement .fc-ag-documents a{color:var(--green);font-weight:700;text-decoration:underline}
+#farmconnect-agreement .fc-ag-verification-card{border-top:3px solid var(--gold)}
+#farmconnect-agreement .fc-ag-verification-status{display:flex;align-items:center;gap:10px;padding:16px;margin:18px 0;border-radius:12px;background:#f1f5ef;color:var(--dark-green);font-weight:750}
+#farmconnect-agreement .fc-ag-status-dot{width:10px;height:10px;border-radius:50%;background:#c39a55;flex:0 0 10px}
+#farmconnect-agreement .fc-ag-verification-status.is-verified{background:#e8f3eb;color:#20583a}
+#farmconnect-agreement .fc-ag-verification-status.is-verified .fc-ag-status-dot{background:#328451}
+#farmconnect-agreement .fc-ag-verification-status.is-rejected{background:#fbefec;color:#8b392b}
+#farmconnect-agreement .fc-ag-verification-status.is-rejected .fc-ag-status-dot{background:#bd5142}
+#farmconnect-agreement .fc-ag-muted{font-size:13px;color:#687970;margin:12px 0}
+@media(max-width:700px){#farmconnect-agreement .fc-ag-open-row,#farmconnect-agreement .fc-ag-grid,#farmconnect-agreement .fc-ag-details,#farmconnect-agreement .fc-ag-upload-grid{grid-template-columns:1fr}#farmconnect-agreement .fc-ag-card-title{display:block}#farmconnect-agreement .fc-ag-card-title>p{margin:8px 0 0}#farmconnect-agreement .fc-ag-open-row button{width:100%}}
+</style>
+
 </head>
 
 <body>
@@ -1330,6 +1381,8 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
       <a href="#services">Services</a>
       <a href="#machinery">Rent Machinery</a>
       <a href="#machinery-list">Machinery Owners</a>
+      <a href="#owner-dashboard">Owner Dashboard</a>
+      <a href="#agreement">Agreement</a>
       <a href="#crop-care">Crop Care</a>
       <a href="#experts">Experts</a>
       <a href="#community">Community</a>
@@ -1642,6 +1695,125 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
       </section>
     </div>
 
+    <!-- AGREEMENT PAGE: opened from the main navigation like Machinery Owners -->
+    <div class="page" id="page-agreement">
+      <div class="page-banner">
+        <a href="#home" class="back">← Back to Home</a>
+      </div>
+      <div id="farmconnect-agreement">
+        <div class="fc-ag-heading">
+          <span class="fc-ag-eyebrow">FARMCONNECT • DOCUMENT CENTRE</span>
+          <h1>Machinery Rental Agreement</h1>
+          <p>Your booking creates an Agreement ID immediately. The owner must approve the booking before the meeting, final terms, signed documents and FarmConnect verification can proceed.</p>
+        </div>
+
+        <section class="fc-ag-card" id="fc-ag-booking-card">
+          <div class="fc-ag-card-title">
+            <div><span class="fc-ag-step">01</span><h2>Book machinery</h2></div>
+            <p>Select an existing machinery owner, enter your booking details and submit. FarmConnect creates the Agreement ID immediately; the owner must approve the booking before the agreement proceeds.</p>
+          </div>
+          <form id="fc-ag-booking-form">
+            <div class="fc-ag-grid">
+              <div class="fc-ag-field"><label for="fc-ag-book-owner">Select machinery owner and machine</label><select id="fc-ag-book-owner" required><option value="">Loading machinery owners...</option></select></div>
+              <div class="fc-ag-field"><label for="fc-ag-book-farmer">Farmer name</label><input id="fc-ag-book-farmer" maxlength="100" required></div>
+              <div class="fc-ag-field"><label for="fc-ag-book-phone">Farmer phone</label><input id="fc-ag-book-phone" type="tel" maxlength="15" required></div>
+              <div class="fc-ag-field"><label for="fc-ag-book-type">Rental type</label><select id="fc-ag-book-type" required><option value="Hourly Rental">Hourly Rental</option><option value="Daily Rental">Daily Rental</option><option value="Lease">Lease</option></select></div>
+              <div class="fc-ag-field"><label for="fc-ag-book-date">Required date</label><input id="fc-ag-book-date" type="date" required></div>
+              <div class="fc-ag-field"><label for="fc-ag-book-location">Farmer's village / work location</label><input id="fc-ag-book-location" maxlength="150" required></div>
+            </div>
+            <div class="fc-ag-field"><label for="fc-ag-book-details">Work details (optional)</label><textarea id="fc-ag-book-details" maxlength="500" placeholder="Field size, work type, timing or other request details"></textarea></div>
+            <div class="fc-ag-actions"><button id="fc-ag-book-submit" type="submit">Submit Booking & Generate Agreement ID</button></div>
+            <p id="fc-ag-book-message" class="fc-ag-status" aria-live="polite">Choose a machinery owner to begin.</p>
+            <div id="fc-ag-book-share"></div>
+          </form>
+        </section>
+
+        <section class="fc-ag-card fc-ag-open-card">
+          <div class="fc-ag-card-title">
+            <div><span class="fc-ag-step">02</span><h2>Open agreement</h2></div>
+            <p>Enter the agreement ID provided with your machinery booking.</p>
+          </div>
+          <div class="fc-ag-open-row">
+            <div class="fc-ag-field">
+              <label for="fc-ag-agreementId">Agreement ID</label>
+              <input id="fc-ag-agreementId" placeholder="Enter your agreement ID" autocomplete="off">
+            </div>
+            <button id="fc-ag-loadBtn" type="button">View Agreement</button>
+          </div>
+          <p id="fc-ag-message" class="fc-ag-status" aria-live="polite">Enter an agreement ID to continue.</p>
+        </section>
+
+        <div id="fc-ag-workspace" class="fc-ag-hidden">
+          <section class="fc-ag-card">
+            <div class="fc-ag-card-title"><div><span class="fc-ag-step">03</span><h2>Agreement details</h2></div></div>
+            <div id="fc-ag-details" class="fc-ag-details"></div>
+            <div class="fc-ag-actions">
+              <button id="fc-ag-printBtn" class="fc-ag-secondary" type="button">Download / Print Agreement</button>
+            </div>
+          </section>
+
+          <section class="fc-ag-card">
+            <div class="fc-ag-card-title"><div><span class="fc-ag-step">04</span><h2>Meeting and rental terms</h2></div><p>Record the final details agreed by the farmer and machinery owner during their face-to-face meeting.</p></div>
+            <div class="fc-ag-subsection">
+              <h3>Face-to-face meeting</h3>
+              <div class="fc-ag-grid">
+                <div class="fc-ag-field"><label for="fc-ag-meetingAt">Meeting date and time</label><input id="fc-ag-meetingAt" type="datetime-local"></div>
+                <div class="fc-ag-field"><label for="fc-ag-meetingLocation">Meeting location</label><input id="fc-ag-meetingLocation"></div>
+                <div class="fc-ag-field"><label for="fc-ag-meetingCompleted">Meeting completed at</label><input id="fc-ag-meetingCompleted" type="datetime-local"></div>
+              </div>
+              <button id="fc-ag-saveMeeting" type="button">Save Meeting Details</button>
+            </div>
+            <div class="fc-ag-subsection">
+              <h3>Final rental terms</h3>
+              <div class="fc-ag-grid">
+                <div class="fc-ag-field"><label for="fc-ag-rentalType">Rental type</label><select id="fc-ag-rentalType"><option>Hourly Rental</option><option>Daily Rental</option><option>Lease</option></select></div>
+                <div class="fc-ag-field"><label for="fc-ag-rate">Agreed rate (₹)</label><input id="fc-ag-rate" type="number" min="0" step="0.01"></div>
+                <div class="fc-ag-field"><label for="fc-ag-startDate">Rental start date</label><input id="fc-ag-startDate" type="date"></div>
+                <div class="fc-ag-field"><label for="fc-ag-endDate">Rental end date</label><input id="fc-ag-endDate" type="date"></div>
+                <div class="fc-ag-field"><label for="fc-ag-totalAmount">Total amount (₹)</label><input id="fc-ag-totalAmount" type="number" min="0" step="0.01"></div>
+                <div class="fc-ag-field"><label for="fc-ag-paymentTerms">Payment terms</label><input id="fc-ag-paymentTerms" placeholder="e.g. Advance / after work"></div>
+              </div>
+              <div class="fc-ag-field"><label for="fc-ag-conditions">Additional conditions</label><textarea id="fc-ag-conditions"></textarea></div>
+              <button id="fc-ag-saveTerms" type="button">Save Final Rental Terms</button>
+            </div>
+            <div class="fc-ag-actions"><button id="fc-ag-printSigned" class="fc-ag-secondary" type="button">Print Agreement for Physical Signatures</button></div>
+          </section>
+
+          <section class="fc-ag-card">
+            <div class="fc-ag-card-title"><div><span class="fc-ag-step">05</span><h2>Upload signed documents</h2></div><p>After both parties sign the printed agreement in person, upload each party's signed copy below.</p></div>
+            <div class="fc-ag-upload-grid">
+              <div class="fc-ag-upload-box">
+                <div class="fc-ag-upload-icon">F</div><h3>Farmer's signed document</h3>
+                <p>Upload the copy signed by the farmer / renter.</p>
+                <label for="fc-ag-farmerFile">Choose farmer's file (PDF, JPG or PNG · max 5 MB)</label>
+                <input id="fc-ag-farmerFile" type="file" accept="application/pdf,image/jpeg,image/png">
+                <button id="fc-ag-uploadFarmerBtn" type="button">Upload Farmer's Document</button>
+                <p id="fc-ag-farmerUploadStatus" class="fc-ag-muted" role="status">Not uploaded yet.</p>
+              </div>
+              <div class="fc-ag-upload-box">
+                <div class="fc-ag-upload-icon">O</div><h3>Machinery owner's signed document</h3>
+                <p>Upload the copy signed by the machinery owner.</p>
+                <label for="fc-ag-ownerFile">Choose owner's file (PDF, JPG or PNG · max 5 MB)</label>
+                <input id="fc-ag-ownerFile" type="file" accept="application/pdf,image/jpeg,image/png">
+                <button id="fc-ag-uploadOwnerBtn" type="button">Upload Owner's Document</button>
+                <p id="fc-ag-ownerUploadStatus" class="fc-ag-muted" role="status">Not uploaded yet.</p>
+              </div>
+            </div>
+            <div id="fc-ag-documents" class="fc-ag-documents"></div>
+          </section>
+
+          <section class="fc-ag-card fc-ag-verification-card">
+            <div class="fc-ag-card-title"><div><span class="fc-ag-step">06</span><h2>Agreement verification & certificate</h2></div></div>
+            <p>Upload the farmer's and machinery owner's signed copies. Once both uploads and required agreement details are present, FarmConnect's system automatically checks completeness and prepares the certificate.</p>
+            <div id="fc-ag-verificationStatus" class="fc-ag-verification-status"><span class="fc-ag-status-dot"></span><span>Verification status: Waiting for signed documents</span></div>
+            <p id="fc-ag-submitVerificationStatus" class="fc-ag-muted" role="status">No manual FarmConnect admin review is included in this stage.</p>
+            <button id="fc-ag-certificateBtn" type="button" disabled>Download FarmConnect System-Verified Certificate (PDF)</button>
+          </section>
+        </div>
+      </div>
+    </div>
+    <!-- END AGREEMENT PAGE -->
+
     <!-- MACHINERY OWNERS PAGE -->
     <div class="page" id="page-machinery-list">
 
@@ -1653,8 +1825,7 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
       <div class="section-heading">
         <h2>Machinery Owners</h2>
         <p>
-          Farmers who rent out or lease their machinery. Call the owner
-          directly to agree on the date and the final price.
+          Choose a machine and submit a booking request. The selected owner must approve it before the agreement can proceed.
         </p>
       </div>
 
@@ -1715,6 +1886,7 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
       <p id="ownerCount" class="owner-count" aria-live="polite"></p>
       <div id="ownerGrid" class="owner-grid"></div>
+
     </section>
 
     </div>
@@ -1937,6 +2109,73 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
       </section>
     </div>
 
+  
+
+    <!-- OWNER DASHBOARD: frontend-first account creation and sign-in -->
+    <div class="page" id="page-owner-dashboard">
+      <div class="page-banner"><a href="#home" class="back">← Back to Home</a></div>
+      <section id="fc-owner-portal" class="fc-owner-shell">
+        <div class="fc-owner-heading">
+          <span class="fc-owner-eyebrow">FARMCONNECT • MACHINERY OWNER PORTAL</span>
+          <h1>Machinery Owner Dashboard</h1>
+          <p>Create your owner login once, then sign in to review and respond to farmers' booking requests.</p>
+        </div>
+        <div class="fc-owner-auth-card" id="fc-owner-auth-card">
+          <div class="fc-owner-tabs" role="tablist" aria-label="Owner account options">
+            <button type="button" class="fc-owner-tab is-active" id="fc-owner-tab-create" role="tab" aria-selected="true" aria-controls="fc-owner-create-panel">Create Password</button>
+            <button type="button" class="fc-owner-tab" id="fc-owner-tab-login" role="tab" aria-selected="false" aria-controls="fc-owner-login-panel">Login</button>
+          </div>
+          <div id="fc-owner-create-panel" class="fc-owner-panel" role="tabpanel" aria-labelledby="fc-owner-tab-create">
+            <h2>Create your owner password</h2>
+            <p class="fc-owner-help">Use the same phone number that you registered with in Machinery Owners. Create a password to protect your owner dashboard.</p>
+            <form id="fc-owner-create-form" novalidate>
+              <label for="fc-owner-create-phone">Registered phone number</label>
+              <input id="fc-owner-create-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="Enter your registered phone number" required>
+              <label for="fc-owner-new-password">New password</label>
+              <input id="fc-owner-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Create a password (minimum 8 characters)" required>
+              <label for="fc-owner-confirm-password">Confirm new password</label>
+              <input id="fc-owner-confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Re-enter your new password" required>
+              <button type="submit" class="fc-owner-primary">Create Password</button>
+              <p id="fc-owner-create-message" class="fc-owner-message" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div id="fc-owner-login-panel" class="fc-owner-panel" role="tabpanel" aria-labelledby="fc-owner-tab-login" hidden>
+            <h2>Owner login</h2>
+            <p class="fc-owner-help">Already created a password? Enter your registered phone number and that password to continue.</p>
+            <form id="fc-owner-login-form" novalidate>
+              <label for="fc-owner-login-phone">Registered phone number</label>
+              <input id="fc-owner-login-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="Enter your registered phone number" required>
+              <label for="fc-owner-login-password">Password</label>
+              <input id="fc-owner-login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="submit" class="fc-owner-primary">Login</button>
+              <p id="fc-owner-login-message" class="fc-owner-message" role="status" aria-live="polite"></p>
+            </form>
+            <button type="button" class="fc-owner-text-button" id="fc-owner-go-create">First time here? Create a password</button>
+          </div>
+          <p class="fc-owner-security-note"><strong>Note:</strong> Your account is linked to the phone number used when registering your machinery. Do not share your password with anyone.</p>
+        </div>
+        <div class="fc-owner-dashboard-card" id="fc-owner-dashboard-content" hidden>
+          <div class="fc-owner-dashboard-top">
+            <div><span class="fc-owner-eyebrow">OWNER WORKSPACE</span><h2>Booking requests</h2><p id="fc-owner-welcome">Welcome to your owner dashboard.</p></div>
+            <button type="button" class="fc-owner-logout" id="fc-owner-logout">Logout</button>
+          </div>
+          <div class="fc-owner-stats">
+            <div><strong id="fc-owner-pending-count">—</strong><span>Pending requests</span></div>
+            <div><strong id="fc-owner-accepted-count">—</strong><span>Accepted bookings</span></div>
+            <div><strong id="fc-owner-rejected-count">—</strong><span>Rejected requests</span></div>
+          </div>
+          <div class="fc-owner-empty" id="fc-owner-booking-list">
+            <span class="fc-owner-empty-icon">▣</span>
+            <h3>Your booking requests will appear here</h3>
+            <p>When the backend is connected, you can review each farmer's booking and choose Accept or Reject. After acceptance, the meeting and agreement steps will become available.</p>
+            <p class="fc-owner-empty-help">Sign in to load your real booking requests. Accept and Reject actions become available for pending bookings.</p>
+          </div>
+          <p id="fc-owner-dashboard-message" class="fc-owner-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <!-- END OWNER DASHBOARD -->
+
   </main>
   <a class="fc-chat-launcher" href="#chatbot" aria-label="Open FarmConnect AI chatbot" title="Chat with FarmConnect AI">
     <span class="fc-chat-launcher-label" aria-hidden="true">Chat with AI</span>
@@ -2040,7 +2279,40 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
         handled = true;
 
         if (response.ok && result.ok) {
-          showMessage(result.message + " We will contact you soon.", true);
+          // Keep the real MongoDB request ID for the agreement API.
+          pendingRequest = Object.assign({}, payload, {
+            requestId: result.requestId || "",
+            assigned: Boolean(result.assigned),
+            owner: result.owner || null
+          });
+
+          // Create an agreement record only when the backend assigned an owner.
+          if (result.assigned && result.requestId) {
+            try {
+              const agreementResponse = await fetch(
+                "/api/agreements/from-request/" + encodeURIComponent(result.requestId),
+                { method: "POST", headers: { "Content-Type": "application/json" } }
+              );
+              const agreementResult = await agreementResponse.json();
+              if (agreementResponse.ok && agreementResult.ok && agreementResult.agreement) {
+                pendingRequest.agreementId = agreementResult.agreement._id;
+                pendingRequest.agreementStatus = agreementResult.agreement.status;
+              } else {
+                pendingRequest.agreementError = agreementResult.message || "Agreement could not be created.";
+              }
+            } catch (agreementError) {
+              pendingRequest.agreementError = "Could not connect to the agreement API.";
+            }
+          }
+
+          showMessage(
+            result.message + (pendingRequest.agreementId
+              ? " Your rental agreement record has also been created."
+              : result.assigned
+                ? " The booking was assigned, but the agreement record could not be created."
+                : " An agreement will be available after an owner is assigned."),
+            true
+          );
           this.reset();
           requestDate.min = localToday;
           goToOwners();
@@ -3309,6 +3581,29 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
           const call = el("a", "btn owner-call", "Call " + formatPhone(o.phone));
           call.href = telLink(o.phone);
           card.appendChild(call);
+
+          const bookButton = el("button", "owner-book-button", "Book via Agreement");
+          bookButton.type = "button";
+          const ownerRecordId = o._id || o.id || "";
+          bookButton.disabled = !ownerRecordId || sourceName !== "api";
+          bookButton.title = bookButton.disabled
+            ? "Booking is available for machinery owners saved in the FarmConnect database."
+            : "Submit a booking request for this machine";
+          bookButton.addEventListener("click", function () {
+            window.fcPreselectedOwnerId = ownerRecordId;
+            location.hash = "agreement";
+            setTimeout(function () {
+              const ownerSelect = document.getElementById("fc-ag-book-owner");
+              if (ownerSelect) {
+                ownerSelect.value = ownerRecordId;
+                ownerSelect.dispatchEvent(new Event("change"));
+                const bookingCard = document.getElementById("fc-ag-booking-card");
+                if (bookingCard) bookingCard.scrollIntoView({behavior:"smooth",block:"start"});
+              }
+            }, 220);
+          });
+          card.appendChild(bookButton);
+
           if (o.userAdded) {
             card.appendChild(el("span", "owner-tag", "Your listing"));
             const remove = el("button", "owner-delete", "Remove my listing");
@@ -3514,6 +3809,30 @@ listMachineForm.addEventListener("submit", async function (event) {
           banner.hidden = false;
           banner.textContent = "Your " + req.equipment + " request (" + req.rentalType +
             ") was submitted. Here are owners you can contact directly.";
+
+          if (req.agreementId) {
+            const agreementInfo = document.createElement("p");
+            agreementInfo.style.cssText = "margin:10px 0 0;font-weight:700;";
+            agreementInfo.textContent = "FarmConnect agreement created. Status: " +
+              (req.agreementStatus || "awaiting_meeting") + ". Agreement ID: " + req.agreementId;
+            banner.appendChild(agreementInfo);
+
+            const openAgreement = document.createElement("button");
+            openAgreement.type = "button";
+            openAgreement.className = "btn btn-secondary";
+            openAgreement.style.marginTop = "10px";
+            openAgreement.textContent = "View agreement details";
+            openAgreement.addEventListener("click", function () {
+              location.hash = 'agreement'; setTimeout(function(){ var idField=document.getElementById('fc-ag-agreementId'); if(idField){ idField.value=req.agreementId; } }, 150);
+            });
+            banner.appendChild(openAgreement);
+          } else if (req.agreementError) {
+            const agreementError = document.createElement("p");
+            agreementError.style.cssText = "margin:10px 0 0;color:#8a1f17;font-weight:700;";
+            agreementError.textContent = "Agreement setup: " + req.agreementError;
+            banner.appendChild(agreementError);
+          }
+
           window.lastMachineryRequest = null;
         } else {
           banner.hidden = true;
@@ -3573,10 +3892,10 @@ listMachineForm.addEventListener("submit", async function (event) {
     // Accessible single-page navigation with sensible back destinations and browser history.
     const pageIds = {
       "crop-care": "page-crop-care", "experts": "page-experts", "crop-guide": "page-experts",
-      "machinery-list": "page-machinery-list", "community": "page-community", "chatbot": "page-chatbot"
+      "machinery-list": "page-machinery-list", "owner-dashboard": "page-owner-dashboard", "agreement": "page-agreement", "community": "page-community", "chatbot": "page-chatbot"
     };
     let previousHash = "home";
-    const fallbackBack = { "crop-care":"services", "experts":"services", "crop-guide":"services", "machinery-list":"machinery", "community":"home", "chatbot":"home" };
+    const fallbackBack = { "crop-care":"services", "experts":"services", "crop-guide":"services", "machinery-list":"machinery", "owner-dashboard":"home", "agreement":"home", "community":"home", "chatbot":"home" };
     function addPageBackControls() {
       document.querySelectorAll('.page:not(#page-home):not(#page-chatbot)').forEach(page => {
         const banner = page.querySelector('.page-banner');
@@ -3790,6 +4109,446 @@ listMachineForm.addEventListener("submit", async function (event) {
  districtSelect.addEventListener('change',()=>{try{localStorage.setItem('farmconnect-market-district',districtSelect.value);}catch(e){}load();});
  if(refresh)refresh.addEventListener('click',load);
  load();window.setInterval(load,15*60*1000);
+})();
+</script>
+
+<script id="farmconnect-agreement-script">
+(function farmConnectAgreementModule(){
+const el=id=>document.getElementById('fc-ag-'+id);
+let current=null;
+const msg=t=>{el('message').textContent=t};
+const api=(path,opts={})=>fetch(apiBase+'/api/agreements/'+encodeURIComponent(el('agreementId').value.trim())+path,opts);
+const apiBase=(window.FARMCONNECT_API_BASE||'').replace(/\/$/,'');
+const bookingForm=document.getElementById('fc-ag-booking-form');
+const bookingMessage=document.getElementById('fc-ag-book-message');
+const bookingOwnerSelect=document.getElementById('fc-ag-book-owner');
+const bookingShare=document.getElementById('fc-ag-book-share');
+let bookingOwners=[];
+function bookingMsg(t){bookingMessage.textContent=t;}
+async function loadBookingOwners(){
+ try{
+  const response=await fetch(apiBase+'/api/owners',{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok||!data.ok||!Array.isArray(data.owners))throw new Error(data.message||'Could not load machinery owners.');
+  bookingOwners=data.owners;
+  bookingOwnerSelect.innerHTML='<option value="">Choose an available machinery owner</option>';
+  bookingOwners.forEach(o=>{
+   const option=document.createElement('option');
+   option.value=o._id||o.id||'';
+   option.textContent=[o.equipment,o.model||'', '—',o.name,'(',o.village,')','— ₹'+Number(o.ratePerHour||0).toLocaleString('en-IN')+'/hour'].join(' ');
+   option.disabled=!option.value;
+   bookingOwnerSelect.appendChild(option);
+  });
+  if(window.fcPreselectedOwnerId){
+   bookingOwnerSelect.value=window.fcPreselectedOwnerId;
+   bookingOwnerSelect.dispatchEvent(new Event('change'));
+   window.fcPreselectedOwnerId=null;
+  }
+  bookingMsg(bookingOwners.length?'Select a machine and submit your booking.':'No active machinery owners are listed yet.');
+ }catch(error){
+  bookingOwnerSelect.innerHTML='<option value="">Machinery owners could not be loaded</option>';
+  bookingMsg(error.message+' Open FarmConnect through the backend server and try again.');
+ }
+}
+bookingOwnerSelect.addEventListener('change',()=>{
+ const owner=bookingOwners.find(o=>(o._id||o.id)===bookingOwnerSelect.value);
+ const type=el('book-type');
+ if(!owner)return;
+ Array.from(type.options).forEach(option=>{
+  option.disabled=(option.value==='Lease'&&!(owner.availableFor||[]).includes('Lease'))||
+   (option.value!=='Lease'&&!(owner.availableFor||[]).includes('Rent'));
+ });
+ type.value=(owner.availableFor||[]).includes('Rent')?'Hourly Rental':'Lease';
+});
+bookingForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const owner=bookingOwners.find(o=>(o._id||o.id)===bookingOwnerSelect.value);
+ if(!owner){bookingMsg('Please select a machinery owner from the list.');return;}
+ const phone=el('book-phone').value.trim();
+ if(!/^[0-9+\-\s]{7,15}$/.test(phone)){bookingMsg('Enter a valid phone number.');return;}
+ const payload={
+  farmerName:el('book-farmer').value.trim(),phone,
+  equipment:owner.equipment,rentalType:el('book-type').value,
+  requestDate:el('book-date').value,location:el('book-location').value.trim(),
+  details:el('book-details').value.trim(),ownerId:owner._id||owner.id
+ };
+ const submit=document.getElementById('fc-ag-book-submit');
+ submit.disabled=true;submit.textContent='Submitting booking...';bookingShare.innerHTML='';
+ try{
+  const response=await fetch(apiBase+'/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw new Error(data.message||'Booking could not be submitted.');
+  if(!data.agreement||!data.agreement._id||!data.agreement.agreementNumber)throw new Error('Booking saved, but the backend did not return an Agreement ID. Install the booking backend patch.');
+  bookingMsg('Booking submitted. Agreement ID: '+data.agreement.agreementNumber+'. Status: Pending Owner Approval.');
+  el('agreementId').value=data.agreement._id;
+
+  await loadAgreementById(data.agreement._id);
+ }catch(error){bookingMsg(error.message||'Unable to submit booking.');}
+ finally{submit.disabled=false;submit.textContent='Submit Booking & Generate Agreement ID';}
+});
+
+const readJson=async r=>{let d={};try{d=await r.json()}catch(_){}if(!r.ok||d.ok===false)throw new Error(d.message||'The agreement request could not be completed.');return d};
+async function loadAgreementById(id){
+ el('agreementId').value=id;
+ const d=await readJson(await api(''));
+ render(d.agreement);
+ msg(d.message||'Booking agreement loaded. The owner approval status is shown below.');
+}
+
+const patch=obj=>({method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(a){
+ current=a;el('workspace').classList.remove('fc-ag-hidden');
+ const verified=a.status==='auto_verified'&&a.appChecks?.status==='passed'&&!!a.certificate?.certificateNumber;
+ const rejected=a.status==='rejected'||a.adminReview?.status==='rejected';
+ const waitingOwner=a.status==='awaiting_owner_approval';
+ const status=verified?'FarmConnect System-Verified — Certificate Ready':rejected?'Booking / Verification Rejected':waitingOwner?'Pending Owner Approval':a.status==='awaiting_meeting'?'Owner Approved — Complete Meeting and Rental Terms':a.status==='awaiting_signed_document'?'Awaiting Signed Documents':a.status==='awaiting_app_review'?'Pending FarmConnect Review':'Pending Agreement Progress';
+ el('details').innerHTML=[
+  `<p><b>Agreement ID:</b> ${safe(a.agreementNumber||a._id)}</p>`,
+  `<p><b>Agreement status:</b> ${safe(a.status||'Pending')}</p>`,
+  `<p><b>Farmer:</b> ${safe(a.farmer?.name)} (${safe(a.farmer?.phone)}), ${safe(a.farmer?.village||'')}</p>`,
+  `<p><b>Machinery owner:</b> ${safe(a.owner?.name)} (${safe(a.owner?.phone)}), ${safe(a.owner?.village||'')}</p>`,
+  `<p><b>Machinery:</b> ${safe(a.machinery?.equipment)} ${safe(a.machinery?.model||'')}</p>`,
+  `<p><b>Rental type:</b> ${safe(a.rentalTerms?.rentalType||'Not finalized')}</p>`,
+  `<p><b>Meeting:</b> ${safe(a.meeting?.location||'Not scheduled')} ${a.meeting?.scheduledAt?safe(new Date(a.meeting.scheduledAt).toLocaleString()):''}</p>`,
+  `<p><b>Farmer's document:</b> ${(a.signedDocuments||[]).some(d=>d.uploadedBy==='farmer')?'Uploaded':'Pending upload'}</p>`,
+  `<p><b>Owner's document:</b> ${(a.signedDocuments||[]).some(d=>d.uploadedBy==='owner')?'Uploaded':'Pending upload'}</p>`
+ ].join('');
+ const box=el('verificationStatus');box.className='fc-ag-verification-status'+(verified?' is-verified':rejected?' is-rejected':'');box.innerHTML='<span class="fc-ag-status-dot"></span><span>'+status+'</span>';
+ const agreementSteps=document.querySelectorAll('#fc-ag-workspace > .fc-ag-card');
+ agreementSteps.forEach((card,index)=>{if(index>0 && index<agreementSteps.length-1){card.style.opacity=waitingOwner||rejected?'.48':'1';card.style.pointerEvents=waitingOwner||rejected?'none':'auto';}});
+ el('certificateBtn').disabled=!verified;
+ el('meetingAt').value=a.meeting?.scheduledAt?new Date(a.meeting.scheduledAt).toISOString().slice(0,16):'';
+ el('meetingLocation').value=a.meeting?.location||'';
+ el('meetingCompleted').value=a.meeting?.completedAt?new Date(a.meeting.completedAt).toISOString().slice(0,16):'';
+ el('rentalType').value=a.rentalTerms?.rentalType||'Hourly Rental';
+ el('rate').value=a.rentalTerms?.agreedRate??'';
+ el('totalAmount').value=a.rentalTerms?.totalAmount??'';
+ el('startDate').value=a.rentalTerms?.startDate?new Date(a.rentalTerms.startDate).toISOString().slice(0,10):'';
+ el('endDate').value=a.rentalTerms?.endDate?new Date(a.rentalTerms.endDate).toISOString().slice(0,10):'';
+ el('paymentTerms').value=a.rentalTerms?.paymentTerms||'';
+ el('conditions').value=a.rentalTerms?.additionalConditions||'';
+ const docs=a.signedDocuments||[];
+ el('documents').innerHTML=docs.map(d=>`<p><b>${d.uploadedBy==='farmer'?'Farmer':'Machinery owner'} signed copy:</b> <a href="${safe(d.fileUrl)}" target="_blank" rel="noopener">${safe(d.originalName||'View uploaded document')}</a> <strong style="color:#17633b">Uploaded ✓</strong></p>`).join('')||'<p>No signed documents uploaded yet.</p>';
+ const farmerDoc=docs.some(d=>d.uploadedBy==='farmer');
+ const ownerDoc=docs.some(d=>d.uploadedBy==='owner');
+ el('farmerUploadStatus').textContent=farmerDoc?'Uploaded ✓ — '+(docs.filter(d=>d.uploadedBy==='farmer').slice(-1)[0].originalName||'Signed document saved'):'Not uploaded yet.';
+ el('ownerUploadStatus').textContent=ownerDoc?'Uploaded ✓ — '+(docs.filter(d=>d.uploadedBy==='owner').slice(-1)[0].originalName||'Signed document saved'):'Not uploaded yet.';
+ el('submitVerificationStatus').textContent=verified?'Both signed copies are uploaded. Automatic checks passed; your certificate is ready.':(farmerDoc&&ownerDoc)?'Both documents are uploaded. Complete any missing meeting or rental details to generate the certificate.':'Upload both signed documents to complete automatic verification.';
+}
+el('loadBtn').onclick=async()=>{try{const id=el('agreementId').value.trim();if(!id)throw new Error('Enter the agreement ID first.');msg('Loading agreement…');await loadAgreementById(id);msg('Agreement loaded successfully.')}catch(e){msg(e.message)}};
+el('saveMeeting').onclick=async()=>{try{if(!current)throw new Error('Open an agreement first.');const d=await readJson(await api('/meeting',patch({scheduledAt:el('meetingAt').value,location:el('meetingLocation').value,completedAt:el('meetingCompleted').value||undefined})));render(d.agreement);msg(d.message||'Meeting details saved.')}catch(e){msg(e.message)}};
+el('saveTerms').onclick=async()=>{try{if(!current)throw new Error('Open an agreement first.');const d=await readJson(await api('/terms',patch({rentalType:el('rentalType').value,startDate:el('startDate').value,endDate:el('endDate').value||undefined,agreedRate:el('rate').value,totalAmount:el('totalAmount').value,paymentTerms:el('paymentTerms').value,additionalConditions:el('conditions').value})));render(d.agreement);msg(d.message||'Rental terms saved.')}catch(e){msg(e.message)}};
+async function printAgreement(){
+  let printWindow=null;
+  try{
+    if(!current)throw new Error('Open an agreement first.');
+    // Open synchronously during the click so Chrome does not block it as a pop-up.
+    printWindow=window.open('about:blank','_blank');
+    if(!printWindow)throw new Error('Your browser blocked the print window. Allow pop-ups for this FarmConnect site, then try again.');
+    printWindow.document.open();
+    printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Preparing agreement…</title><style>body{font:16px Arial;padding:30px;color:#333}</style></head><body>Preparing your FarmConnect agreement for printing…</body></html>');
+    printWindow.document.close();
+    const agreementId=el('agreementId').value.trim();
+    const r=await fetch(apiBase+'/api/agreements/'+encodeURIComponent(agreementId)+'/print',{credentials:'same-origin'});
+    if(!r.ok){let message='The printable agreement is not available yet.';try{const data=await r.json();if(data.message)message=data.message}catch(_){}throw new Error(message)}
+    const html=await r.text();
+    if(!html || !html.toLowerCase().includes('<html'))throw new Error('The server did not return a printable agreement.');
+    if(printWindow.closed)throw new Error('The print window was closed. Please try again.');
+    printWindow.document.open();
+    printWindow.document.write(html);
+    printWindow.document.close();
+    printWindow.focus();
+    // The returned agreement page has its own Print / Save as PDF button.
+  }catch(e){if(printWindow && !printWindow.closed){printWindow.document.open();printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Print unavailable</title></head><body style="font:16px Arial;padding:30px"><h2>Could not prepare agreement</h2><p>'+String(e.message||e).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p><p>Close this tab and try again.</p></body></html>');printWindow.document.close()}msg(e.message||'Unable to prepare the agreement for printing.');}
+}
+el('printBtn').onclick=printAgreement;el('printSigned').onclick=printAgreement;
+async function uploadCopy(role){
+ const button=el(role==='farmer'?'uploadFarmerBtn':'uploadOwnerBtn');
+ try{
+  if(!current)throw new Error('Open an agreement first.');
+  const file=el(role+'File').files[0];
+  if(!file)throw new Error('Choose the '+(role==='farmer'?'farmer':'owner')+' signed document first.');
+  if(file.size>5*1024*1024)throw new Error('File size must be 5 MB or less.');
+  const allowed=['application/pdf','image/jpeg','image/png'];
+  if(!allowed.includes(file.type))throw new Error('Upload only PDF, JPG or PNG files.');
+  const fd=new FormData();fd.append('document',file);fd.append('uploadedBy',role);
+  const headers={};
+  if(role==='owner'){
+   let ownerToken='';try{ownerToken=sessionStorage.getItem('farmconnect_owner_session')||'';}catch(_){}
+   if(!ownerToken)throw new Error('The machinery owner must sign in to the Owner Dashboard before uploading the owner-signed copy.');
+   headers.Authorization='Bearer '+ownerToken;
+  }
+  button.disabled=true;button.textContent='Uploading…';
+  const d=await readJson(await api('/documents',{method:'POST',body:fd,headers,credentials:'same-origin'}));
+  render(d.agreement);el(role+'File').value='';msg(d.message||'Signed document uploaded successfully.');
+ }catch(e){msg(e.message||'The signed document could not be uploaded.');}
+ finally{button.disabled=false;button.textContent=role==='farmer'?"Upload Farmer's Document":"Upload Owner's Document";}
+}
+el('uploadFarmerBtn').onclick=()=>uploadCopy('farmer');el('uploadOwnerBtn').onclick=()=>uploadCopy('owner');
+loadBookingOwners();
+el('certificateBtn').onclick=async()=>{try{if(!current)throw new Error('Open an agreement first.');const r=await fetch(apiBase+'/api/agreements/'+encodeURIComponent(el('agreementId').value.trim())+'/certificate');if(!r.ok){let m='The verified certificate is not available yet.';try{const d=await r.json();m=d.message||m}catch(_){}throw new Error(m)}const blob=await r.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(current.agreementNumber||'FarmConnect')+'-System-Verified-Certificate.pdf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);msg('FarmConnect system-verified certificate downloaded.')}catch(e){msg(e.message)}};
+})();
+</script>
+
+<style id="farmconnect-owner-portal-styles">
+#fc-owner-portal{max-width:980px;margin:0 auto;padding:28px 18px 64px;color:var(--text,#20342a)}
+.fc-owner-heading{text-align:center;margin:0 auto 28px;max-width:760px}.fc-owner-eyebrow{display:inline-block;color:var(--green,#26734d);font-size:12px;font-weight:800;letter-spacing:1.5px}.fc-owner-heading h1{margin:10px 0;font-size:clamp(28px,4vw,42px)}.fc-owner-heading p,.fc-owner-help{color:var(--muted,#64746a);line-height:1.65}
+.fc-owner-auth-card,.fc-owner-dashboard-card{max-width:590px;margin:0 auto;background:#fff;border:1px solid #dce7df;border-radius:18px;padding:24px;box-shadow:0 12px 36px rgba(22,57,37,.08)}
+.fc-owner-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f0f5f1;padding:6px;border-radius:12px;margin-bottom:22px}.fc-owner-tab{border:0;border-radius:9px;padding:12px 10px;background:transparent;color:#53645a;font-weight:750;cursor:pointer}.fc-owner-tab.is-active{background:#fff;color:#17633b;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.fc-owner-panel h2,.fc-owner-dashboard-top h2{margin:0 0 8px}.fc-owner-panel form{display:grid;gap:9px}.fc-owner-panel label{font-weight:700;font-size:14px;margin-top:8px}.fc-owner-panel input{width:100%;min-height:46px;border:1px solid #cbd8cf;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:#1f3026}.fc-owner-panel input:focus{outline:3px solid rgba(39,126,77,.15);border-color:#287a4b}.fc-owner-primary{margin-top:12px;min-height:46px;border:0;border-radius:9px;background:#207348;color:#fff;font-weight:800;font-size:15px;cursor:pointer}.fc-owner-primary:hover{background:#185d39}.fc-owner-primary:disabled{opacity:.6;cursor:wait}.fc-owner-message{min-height:22px;margin:10px 0 0;color:#17633b;font-size:14px;line-height:1.5}.fc-owner-security-note{margin:22px 0 0;padding:13px 14px;border-radius:10px;background:#f5f8f5;color:#53645a;font-size:13px;line-height:1.55}.fc-owner-text-button{margin-top:10px;border:0;background:transparent;color:#17633b;text-decoration:underline;font-weight:700;cursor:pointer;padding:8px 0}
+.fc-owner-dashboard-card{max-width:900px}.fc-owner-dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:16px}.fc-owner-dashboard-top p{color:#64746a;margin:6px 0}.fc-owner-logout{border:1px solid #cbd8cf;background:#fff;border-radius:9px;padding:9px 15px;font-weight:700;cursor:pointer}.fc-owner-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.fc-owner-stats>div{background:#f3f7f4;border-radius:12px;padding:16px;display:grid;gap:5px}.fc-owner-stats strong{font-size:26px;color:#17633b}.fc-owner-stats span{font-size:13px;color:#637269}.fc-owner-empty{text-align:center;border:1px dashed #cbd8cf;border-radius:14px;padding:28px 18px}.fc-owner-empty-icon{font-size:30px;color:#39815a}.fc-owner-empty h3{margin:8px 0}.fc-owner-empty p{max-width:620px;margin:0 auto;color:#64746a;line-height:1.6}.fc-owner-action-preview{display:flex;justify-content:center;gap:10px;margin-top:18px}.fc-owner-action-preview button{border:0;border-radius:8px;padding:9px 18px;background:#e6eee8;color:#53645a;font-weight:700}.fc-owner-action-preview button:last-child{background:#f4e9e7}
+@media(max-width:620px){.fc-owner-auth-card,.fc-owner-dashboard-card{padding:17px}.fc-owner-stats{grid-template-columns:1fr}.fc-owner-dashboard-top{align-items:flex-start}.fc-owner-heading{text-align:left}}
+
+.fc-owner-empty-help{margin-top:14px;color:#64746a;font-size:13px}.fc-owner-booking-list{display:grid;gap:14px}.fc-owner-request-card{border:1px solid #dce7df;border-radius:13px;padding:17px;text-align:left;background:#fff}.fc-owner-request-card p{margin:7px 0;color:#46564c;line-height:1.45}.fc-owner-request-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.fc-owner-request-head h3{margin:0}.fc-owner-request-status{font-size:12px;font-weight:800;padding:6px 10px;border-radius:20px;background:#edf5ef;color:#17633b}.fc-owner-request-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.fc-owner-request-actions button{padding:10px 15px}
+</style>
+<script id="farmconnect-owner-portal-frontend">
+(function(){
+  const $ = id => document.getElementById(id);
+  const API = (window.FARMCONNECT_API_BASE || window.location.origin).replace(/\/$/, '');
+  const TOKEN_KEY = 'farmconnect_owner_session';
+  const token = () => { try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (_) { return ''; } };
+  const headers = (extra = {}) => Object.assign(
+    { Accept: 'application/json' },
+    extra,
+    token() ? { Authorization: 'Bearer ' + token() } : {}
+  );
+
+  async function api(path, options = {}) {
+    const requestHeaders = headers(options.headers || {});
+    if (options.body && !(options.body instanceof FormData)) {
+      requestHeaders['Content-Type'] = 'application/json';
+    }
+    const response = await fetch(API + path, {
+      ...options,
+      headers: requestHeaders,
+      credentials: 'same-origin'
+    });
+    let data = {};
+    const raw = await response.text();
+    try { data = raw ? JSON.parse(raw) : {}; }
+    catch (_) { throw new Error('The server returned an unreadable response. Check that the FarmConnect backend is running.'); }
+    if (!response.ok || data.ok === false) {
+      throw new Error(data.message || ('Request failed (' + response.status + ').'));
+    }
+    return data;
+  }
+
+  const createTab = $('fc-owner-tab-create');
+  const loginTab = $('fc-owner-tab-login');
+  const createPanel = $('fc-owner-create-panel');
+  const loginPanel = $('fc-owner-login-panel');
+  const authCard = $('fc-owner-auth-card');
+  const dashboard = $('fc-owner-dashboard-content');
+  const bookingList = $('fc-owner-booking-list');
+
+  if (!createTab || !loginTab || !createPanel || !loginPanel || !authCard || !dashboard || !bookingList) return;
+
+  function showPanel(which) {
+    const creating = which === 'create';
+    createPanel.hidden = !creating;
+    loginPanel.hidden = creating;
+    createTab.classList.toggle('is-active', creating);
+    loginTab.classList.toggle('is-active', !creating);
+    createTab.setAttribute('aria-selected', String(creating));
+    loginTab.setAttribute('aria-selected', String(!creating));
+  }
+  createTab.addEventListener('click', () => showPanel('create'));
+  loginTab.addEventListener('click', () => showPanel('login'));
+  $('fc-owner-go-create')?.addEventListener('click', () => showPanel('create'));
+
+  const digits = value => String(value || '').replace(/\D/g, '');
+  function message(id, value, isError = false) {
+    const element = $(id);
+    if (element) {
+      element.textContent = value;
+      element.style.color = isError ? '#b42318' : '#17633b';
+    }
+  }
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[char]));
+  }
+  function setBusy(button, busy, busyText, normalText) {
+    if (!button) return;
+    button.disabled = busy;
+    button.textContent = busy ? busyText : normalText;
+  }
+
+  $('fc-owner-create-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const phone = digits($('fc-owner-create-phone')?.value);
+    const password = $('fc-owner-new-password')?.value || '';
+    const confirmPassword = $('fc-owner-confirm-password')?.value || '';
+    if (!/^\d{10}$/.test(phone)) return message('fc-owner-create-message', 'Enter the 10-digit phone number used in your Machinery Owners registration.', true);
+    if (password.length < 8) return message('fc-owner-create-message', 'Password must contain at least 8 characters.', true);
+    if (password.length > 72) return message('fc-owner-create-message', 'Password must be no longer than 72 characters.', true);
+    if (password !== confirmPassword) return message('fc-owner-create-message', 'New password and confirmation do not match.', true);
+
+    const button = event.submitter || event.currentTarget.querySelector('[type="submit"]');
+    setBusy(button, true, 'Creating...', 'Create Password');
+    try {
+      const result = await api('/api/owners/create-password', {
+        method: 'POST',
+        body: JSON.stringify({ phone, password })
+      });
+      message('fc-owner-create-message', result.message || 'Password created. You can now log in.');
+      event.currentTarget.reset();
+      showPanel('login');
+      $('fc-owner-login-phone').value = phone;
+      $('fc-owner-login-password').focus();
+    } catch (error) {
+      message('fc-owner-create-message', error.message || 'Could not create your password.', true);
+    } finally {
+      setBusy(button, false, '', 'Create Password');
+    }
+  });
+
+  $('fc-owner-login-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const phone = digits($('fc-owner-login-phone')?.value);
+    const password = $('fc-owner-login-password')?.value || '';
+    if (!/^\d{10}$/.test(phone)) return message('fc-owner-login-message', 'Enter your registered 10-digit phone number.', true);
+    if (!password) return message('fc-owner-login-message', 'Enter your password.', true);
+
+    const button = event.submitter || event.currentTarget.querySelector('[type="submit"]');
+    setBusy(button, true, 'Signing in...', 'Login');
+    try {
+      const result = await api('/api/owners/login', {
+        method: 'POST',
+        body: JSON.stringify({ phone, password })
+      });
+      if (!result.token) throw new Error('The server did not return an owner login session.');
+      sessionStorage.setItem(TOKEN_KEY, result.token);
+      authCard.hidden = true;
+      dashboard.hidden = false;
+      $('fc-owner-welcome').textContent = 'Welcome, ' + (result.owner?.name || 'Machinery Owner') + '. Your bookings are shown below.';
+      message('fc-owner-login-message', '');
+      await refreshDashboard();
+    } catch (error) {
+      message('fc-owner-login-message', error.message || 'Login failed.', true);
+    } finally {
+      setBusy(button, false, '', 'Login');
+    }
+  });
+
+  async function refreshDashboard() {
+    bookingList.className = 'fc-owner-empty';
+    bookingList.innerHTML = '<p>Loading your booking requests...</p>';
+    try {
+      const result = await api('/api/owners/me/requests');
+      const rows = Array.isArray(result.requests) ? result.requests : [];
+      const pending = rows.filter(item => (item.request?.ownerDecision || 'pending') === 'pending').length;
+      const accepted = rows.filter(item => item.request?.ownerDecision === 'accepted').length;
+      const rejected = rows.filter(item => item.request?.ownerDecision === 'rejected').length;
+      $('fc-owner-pending-count').textContent = pending;
+      $('fc-owner-accepted-count').textContent = accepted;
+      $('fc-owner-rejected-count').textContent = rejected;
+
+      if (!rows.length) {
+        bookingList.className = 'fc-owner-empty';
+        bookingList.innerHTML = '<div class="fc-owner-empty-icon">▣</div><h3>No booking requests yet</h3><p>New farmer booking requests assigned to your machinery will appear here.</p>';
+        return;
+      }
+
+      bookingList.className = 'fc-owner-booking-list';
+      bookingList.innerHTML = rows.map(item => {
+        const request = item.request || {};
+        const agreement = item.agreement || null;
+        const decision = request.ownerDecision || 'pending';
+        const status = decision === 'accepted' ? 'Accepted' : decision === 'rejected' ? 'Rejected' : 'Pending your response';
+        let actions = '';
+        if (decision === 'pending') {
+          actions = '<button type="button" class="fc-owner-primary" data-decision="accepted" data-id="' + escapeHtml(request._id) + '">Accept Booking</button>' +
+                    '<button type="button" class="fc-owner-logout" data-decision="rejected" data-id="' + escapeHtml(request._id) + '">Reject</button>';
+        } else if (decision === 'accepted' && agreement) {
+          actions = '<p><strong>Agreement ID:</strong> ' + escapeHtml(agreement.agreementNumber || agreement._id) + '</p>' +
+                    '<button type="button" class="fc-owner-primary" data-open-agreement="' + escapeHtml(agreement._id) + '">Open Agreement &amp; Meeting</button>';
+        }
+        return '<article class="fc-owner-request-card">' +
+          '<div class="fc-owner-request-head"><h3>' + escapeHtml(request.farmerName || 'Farmer booking') + '</h3><span class="fc-owner-request-status">' + status + '</span></div>' +
+          '<p><b>Farmer phone:</b> ' + escapeHtml(request.phone || '—') + '</p>' +
+          '<p><b>Machinery:</b> ' + escapeHtml(request.equipment || '—') + ' · ' + escapeHtml(request.rentalType || '—') + '</p>' +
+          '<p><b>Required date:</b> ' + escapeHtml(request.requestDate ? new Date(request.requestDate).toLocaleDateString('en-IN') : '—') + '</p>' +
+          '<p><b>Location:</b> ' + escapeHtml(request.location || '—') + '</p>' +
+          '<p><b>Details:</b> ' + escapeHtml(request.details || '—') + '</p>' +
+          (actions ? '<div class="fc-owner-request-actions">' + actions + '</div>' : '') +
+          '</article>';
+      }).join('');
+
+      bookingList.querySelectorAll('[data-decision]').forEach(button => {
+        button.addEventListener('click', () => decide(button.dataset.id, button.dataset.decision, button));
+      });
+      bookingList.querySelectorAll('[data-open-agreement]').forEach(button => {
+        button.addEventListener('click', () => openAgreement(button.dataset.openAgreement));
+      });
+    } catch (error) {
+      bookingList.className = 'fc-owner-empty';
+      bookingList.innerHTML = '<p class="fc-owner-message" style="color:#b42318">' + escapeHtml(error.message || 'Could not load booking requests.') + '</p>';
+    }
+  }
+
+  async function decide(requestId, decision, button) {
+    const action = decision === 'accepted' ? 'Accept this farmer booking?' : 'Reject this farmer booking?';
+    if (!window.confirm(action)) return;
+    const oldText = button.textContent;
+    button.disabled = true;
+    button.textContent = decision === 'accepted' ? 'Accepting...' : 'Rejecting...';
+    try {
+      const result = await api('/api/owners/me/requests/' + encodeURIComponent(requestId) + '/decision', {
+        method: 'POST',
+        body: JSON.stringify({ decision })
+      });
+      message('fc-owner-dashboard-message', result.message || 'Booking updated.');
+      await refreshDashboard();
+    } catch (error) {
+      message('fc-owner-dashboard-message', error.message || 'Could not update this booking.', true);
+      button.disabled = false;
+      button.textContent = oldText;
+    }
+  }
+
+  function openAgreement(agreementId) {
+    if (!agreementId) return message('fc-owner-dashboard-message', 'This booking does not have an agreement record yet.', true);
+    window.location.hash = '#agreement';
+    window.setTimeout(() => {
+      const field = $('fc-ag-agreementId');
+      const loadButton = $('fc-ag-loadBtn');
+      if (!field || !loadButton) {
+        message('fc-owner-dashboard-message', 'Could not open the Agreement section. Please use the main Agreement menu.', true);
+        return;
+      }
+      field.value = agreementId;
+      loadButton.click();
+    }, 350);
+  }
+
+  $('fc-owner-logout')?.addEventListener('click', () => {
+    try { sessionStorage.removeItem(TOKEN_KEY); } catch (_) {}
+    dashboard.hidden = true;
+    authCard.hidden = false;
+    $('fc-owner-login-form')?.reset();
+    showPanel('login');
+    message('fc-owner-login-message', 'You have signed out.');
+  });
+
+  if (token()) {
+    authCard.hidden = true;
+    dashboard.hidden = false;
+    api('/api/owners/me').then(result => {
+      $('fc-owner-welcome').textContent = 'Welcome, ' + (result.owner?.name || 'Machinery Owner') + '. Your bookings are shown below.';
+      return refreshDashboard();
+    }).catch(error => {
+      try { sessionStorage.removeItem(TOKEN_KEY); } catch (_) {}
+      dashboard.hidden = true;
+      authCard.hidden = false;
+      showPanel('login');
+      message('fc-owner-login-message', error.message || 'Your session expired. Please log in again.', true);
+    });
+  } else {
+    showPanel('create');
+  }
 })();
 </script>
 

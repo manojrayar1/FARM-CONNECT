@@ -11,6 +11,7 @@ const requestRoutes = require("./routes/requests");
 const cropRoutes = require("./routes/crops");
 const ownerRoutes = require("./routes/owners");
 const chatRoutes = require("./routes/chat");
+const agreementRoutes = require("./routes/agreements");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -55,6 +56,7 @@ app.use("/api/requests", requestRoutes);
 app.use("/api/crops", cropRoutes);
 app.use("/api/owners", ownerRoutes);
 app.use("/api/chat", chatRoutes);
+app.use("/api/agreements", agreementRoutes);
 
 const ALLOWED_DISTRICTS = new Set([
   "Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural",
