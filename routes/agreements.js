@@ -13,6 +13,17 @@ const closed = ["approved", "auto_verified", "rejected", "cancelled"];
 const clean = v => typeof v === "string" ? v.trim() : "";
 const validId = v => mongoose.Types.ObjectId.isValid(v);
 const fail = (res, code, message) => res.status(code).json({ ok: false, message });
+// Accept either the readable Agreement ID (e.g. FC-MJ4K2-AB12CD) or the internal database ID in every /:id route.
+router.param("id", async (req, res, next, value) => {
+  try {
+    const v = clean(value);
+    if (/^[a-f0-9]{24}$/i.test(v)) { req.params.id = v; return next(); }
+    const found = await MachineryAgreement.findOne({ agreementNumber: v.toUpperCase() }).select("_id");
+    if (!found) return fail(res, 404, "Agreement not found. Check the Agreement ID and try again.");
+    req.params.id = String(found._id);
+    next();
+  } catch (e) { next(e); }
+});
 const hash = value => crypto.createHash("sha256").update(String(value)).digest("hex");
 async function authorizeParty(agreement, req, allowedParty) {
   const ownerId = agreement.owner?.ownerId ? String(agreement.owner.ownerId) : "";
@@ -154,10 +165,59 @@ router.get("/:id/print", async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-router.post("/:id/documents", upload.single("document"), async (req, res, next) => {
+router.get("/:id/agreement.pdf", async (req, res, next) => {
   try {
     if (!validId(req.params.id)) return fail(res, 400, "Invalid agreement ID.");
     const a = await MachineryAgreement.findById(req.params.id);
+    if (!a) return fail(res, 404, "Agreement not found.");
+    if (!await authorizeParty(a, req)) return fail(res, 401, "Owner sign-in is required for owner actions; farmers can use the Agreement ID.");
+    const PDFDocument = require("pdfkit");
+    const tpl = require("../database/data/agreementTemplate");
+    const safeName = String(a.agreementNumber || a._id).replace(/[^A-Za-z0-9_-]/g, "_");
+    const dt = v => v ? new Date(v).toLocaleString("en-IN") : "—";
+    const d = v => v ? new Date(v).toLocaleDateString("en-IN") : "—";
+    res.status(200);
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="${safeName}-Machinery-Rental-Agreement.pdf"`);
+    const pdf = new PDFDocument({ size: "A4", margin: 50, info: { Title: tpl.title, Author: "FarmConnect" } });
+    pdf.pipe(res);
+    const left = 50, width = 495;
+    pdf.font("Helvetica-Bold").fontSize(18).fillColor("#245b32").text(tpl.title, left, 50, { align: "center", width });
+    pdf.moveDown(0.6).font("Helvetica").fontSize(10).fillColor("#111").text(`Agreement No: ${a.agreementNumber || a._id}`, { align: "center", width });
+    pdf.moveDown(0.8).fontSize(10).text(tpl.declaration, { align: "justify", width });
+    const head = t => { pdf.moveDown(0.9).font("Helvetica-Bold").fontSize(12).fillColor("#245b32").text(t, left, undefined, { width }); pdf.moveTo(left, pdf.y + 1).lineTo(left + width, pdf.y + 1).strokeColor("#b9c9bd").stroke(); pdf.moveDown(0.4).fillColor("#111"); };
+    const line = (k, v) => { pdf.font("Helvetica-Bold").fontSize(10.5).text(k + ": ", left, undefined, { continued: true, width }).font("Helvetica").text(String(v ?? "—") || "—"); };
+    head("1. Parties and contact details");
+    line("Farmer / Renter", `${a.farmer?.name || "—"} | Phone ${a.farmer?.phone || "—"} | Village ${a.farmer?.village || "—"}`);
+    line("Machinery Owner", `${a.owner?.name || "—"} | Phone ${a.owner?.phone || "—"} | Village ${a.owner?.village || "—"}`);
+    head("2. Machinery and meeting");
+    line("Machinery", `${a.machinery?.equipment || "—"} ${a.machinery?.model || ""}`.trim());
+    line("Meeting", `${dt(a.meeting?.scheduledAt)} at ${a.meeting?.location || "—"}`);
+    line("Meeting completed", dt(a.meeting?.completedAt));
+    head("3. Rental duration, rate and payment");
+    line("Rental type", a.rentalTerms?.rentalType || "—");
+    line("Rental period", `${d(a.rentalTerms?.startDate)} to ${d(a.rentalTerms?.endDate)}`);
+    line("Agreed rate", a.rentalTerms?.agreedRate == null ? "—" : `INR ${a.rentalTerms.agreedRate}`);
+    line("Total amount", a.rentalTerms?.totalAmount == null ? "—" : `INR ${a.rentalTerms.totalAmount}`);
+    line("Payment terms", a.rentalTerms?.paymentTerms || "—");
+    line("Additional conditions", a.rentalTerms?.additionalConditions || "—");
+    head("4. Condition and responsibilities");
+    pdf.font("Helvetica").fontSize(10.5).text("Machinery condition at handover: ______________________________________________", left, undefined, { width });
+    pdf.moveDown(0.6).text("Fuel, transport, operator and maintenance responsibilities: ____________________________", left, undefined, { width });
+    pdf.moveDown(0.6).text("__________________________________________________________________________", left, undefined, { width });
+    if (pdf.y > 640) pdf.addPage();
+    const y = Math.max(pdf.y + 55, 690);
+    pdf.moveTo(left, y).lineTo(left + 210, y).moveTo(left + 285, y).lineTo(left + 495, y).strokeColor("#222").stroke();
+    pdf.font("Helvetica").fontSize(10).fillColor("#111").text("Farmer signature and date", left, y + 5, { width: 210 }).text("Owner signature and date", left + 285, y + 5, { width: 210 });
+    pdf.fontSize(8.5).fillColor("#555").text("Each party should keep a copy of the signed agreement. This document records agreed terms and is not a substitute for independent legal advice.", left, y + 45, { width, align: "center" });
+    pdf.end();
+  } catch (e) { next(e); }
+});
+
+router.post("/:id/documents", upload.single("document"), async (req, res, next) => {
+  try {
+    if (!validId(req.params.id)) return fail(res, 400, "Invalid agreement ID.");
+    const a = await MachineryAgreement.findById(req.params.id).select("+signedDocuments.fileData");
     if (!a) return fail(res, 404, "Agreement not found.");
     const party = req.body?.uploadedBy;
     if (!["farmer", "owner"].includes(party)) return fail(res, 400, "Choose farmer or owner as uploader.");
@@ -186,9 +246,9 @@ router.get("/:id/documents/:documentId", async (req, res, next) => {
     if (!a) return fail(res, 404, "Agreement not found.");
     if (!await authorizeParty(a, req)) return fail(res, 401, "Owner sign-in is required for owner actions; farmers can use the Agreement ID.");
     const d = a.signedDocuments.id(req.params.documentId);
-    if (!d) return fail(res, 404, "Document not found.");
+    if (!d || !d.fileData || !d.fileData.length) return fail(res, 404, "Document file not found. Please upload it again.");
     res.set("Content-Type", d.mimeType);
-    res.set("Content-Disposition", `inline; filename="${String(d.originalName || "signed-agreement").replace(/[\"\r\n]/g, "_")}"`);
+    res.set("Content-Disposition", `${req.query.download ? "attachment" : "inline"}; filename="${String(d.originalName || "signed-agreement").replace(/[\"\r\n]/g, "_")}"`);
     res.send(d.fileData);
   } catch (e) { next(e); }
 });
@@ -250,7 +310,7 @@ router.get("/:id/certificate", async (req, res, next) => {
     pdf.text(`Verified Date: ${new Date(a.certificate.issuedAt || Date.now()).toLocaleString("en-IN")}`, left, 233);
     pdf.font("Helvetica-Bold").fontSize(12).text("VERIFICATION STATEMENT", left, 275);
     pdf.font("Helvetica").fontSize(10.5).text("The system records that both farmer and machinery-owner signed-document uploads and confirmations are present and that the agreement passed FarmConnect application completeness checks. This is an automated record only; no manual FarmConnect review or independent signature-authenticity check has been performed.", left, 296, { width: right-left, align: "justify", lineGap: 4 });
-    let y = 355;
+    let y = 382;
     const row = (label, value) => {
       pdf.font("Helvetica-Bold").fontSize(10.5).fillColor("#222222").text(label, left, y, { width: 150 });
       pdf.font("Helvetica").text(String(value ?? "—"), left+155, y, { width: right-left-155 });

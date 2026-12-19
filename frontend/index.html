@@ -1747,9 +1747,6 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
           <section class="fc-ag-card">
             <div class="fc-ag-card-title"><div><span class="fc-ag-step">03</span><h2>Agreement details</h2></div></div>
             <div id="fc-ag-details" class="fc-ag-details"></div>
-            <div class="fc-ag-actions">
-              <button id="fc-ag-printBtn" class="fc-ag-secondary" type="button">Download / Print Agreement</button>
-            </div>
           </section>
 
           <section class="fc-ag-card">
@@ -1776,7 +1773,7 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
               <div class="fc-ag-field"><label for="fc-ag-conditions">Additional conditions</label><textarea id="fc-ag-conditions"></textarea></div>
               <button id="fc-ag-saveTerms" type="button">Save Final Rental Terms</button>
             </div>
-            <div class="fc-ag-actions"><button id="fc-ag-printSigned" class="fc-ag-secondary" type="button">Print Agreement for Physical Signatures</button></div>
+            <div class="fc-ag-actions"><button id="fc-ag-printSigned" class="fc-ag-secondary" type="button">Print Agreement for Physical Signatures</button> <button id="fc-ag-pdfSigned" class="fc-ag-secondary" type="button">Download Agreement PDF</button></div>
           </section>
 
           <section class="fc-ag-card">
@@ -2255,98 +2252,26 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
       }, 1200);
     }
 
-    machineryForm.addEventListener("submit", async function (event) {
+    // The backend needs a specific machinery owner to create a booking and
+    // Agreement ID, so this form only collects the request details. They are
+    // carried to the Machinery Owners list, and the booking form is pre-filled
+    // once the farmer picks an owner there.
+    machineryForm.addEventListener("submit", function (event) {
       event.preventDefault();
-
-      if (!this.reportValidity()) {
-        return;
-      }
+      if (!this.reportValidity()) return;
 
       const payload = Object.fromEntries(new FormData(this).entries());
+      window.fcDraftBooking = payload;
       pendingRequest = payload;
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
-
-      let handled = false;
-
-      try {
-        const response = await fetch("/api/requests", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json();
-        handled = true;
-
-        if (response.ok && result.ok) {
-          // Keep the real MongoDB request ID for the agreement API.
-          pendingRequest = Object.assign({}, payload, {
-            requestId: result.requestId || "",
-            assigned: Boolean(result.assigned),
-            owner: result.owner || null
-          });
-
-          // Create an agreement record only when the backend assigned an owner.
-          if (result.assigned && result.requestId) {
-            try {
-              const agreementResponse = await fetch(
-                "/api/agreements/from-request/" + encodeURIComponent(result.requestId),
-                { method: "POST", headers: { "Content-Type": "application/json" } }
-              );
-              const agreementResult = await agreementResponse.json();
-              if (agreementResponse.ok && agreementResult.ok && agreementResult.agreement) {
-                pendingRequest.agreementId = agreementResult.agreement._id;
-                pendingRequest.agreementStatus = agreementResult.agreement.status;
-              } else {
-                pendingRequest.agreementError = agreementResult.message || "Agreement could not be created.";
-              }
-            } catch (agreementError) {
-              pendingRequest.agreementError = "Could not connect to the agreement API.";
-            }
-          }
-
-          showMessage(
-            result.message + (pendingRequest.agreementId
-              ? " Your rental agreement record has also been created."
-              : result.assigned
-                ? " The booking was assigned, but the agreement record could not be created."
-                : " An agreement will be available after an owner is assigned."),
-            true
-          );
-          this.reset();
-          requestDate.min = localToday;
-          goToOwners();
-        } else {
-          const details = result.errors
-            ? " " + Object.values(result.errors).join(" ")
-            : "";
-          showMessage((result.message || "Something went wrong.") + details, false);
-        }
-      } catch (error) {
-        // No backend available: fall back to saving on this device.
-      }
-
-      if (!handled) {
-        if (saveLocally(payload)) {
-          showMessage(
-            "Your " + payload.equipment + " request was saved on this " +
-            "device. No server is connected yet, so it has not been " +
-            "sent to an owner.", true
-          );
-          this.reset();
-          requestDate.min = localToday;
-          goToOwners();
-        } else {
-          showMessage("Could not send or save your request. Please try again.", false);
-        }
-      }
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Request";
+      showMessage(
+        "Details saved. Now choose a " + payload.equipment +
+        " owner and press \"Book via Agreement\" to complete your booking.",
+        true
+      );
+      this.reset();
+      requestDate.min = localToday;
+      goToOwners();
     });
-
-    
-  
 
     // ===== Crop guidance database =====
     // General educational information. It deliberately contains no pesticide
@@ -3597,6 +3522,20 @@ button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
               if (ownerSelect) {
                 ownerSelect.value = ownerRecordId;
                 ownerSelect.dispatchEvent(new Event("change"));
+                const d = window.fcDraftBooking;
+                if (d) {
+                  const setv = function (id, v) { const f = document.getElementById("fc-ag-" + id); if (f && v) f.value = v; };
+                  setv("book-farmer", d.farmerName);
+                  setv("book-phone", d.phone);
+                  setv("book-date", d.requestDate);
+                  setv("book-location", d.location);
+                  setv("book-details", d.details);
+                  const t = document.getElementById("fc-ag-book-type");
+                  if (t && d.rentalType) {
+                    const opt = Array.prototype.find.call(t.options, function (o) { return o.value === d.rentalType; });
+                    if (opt && !opt.disabled) t.value = d.rentalType;
+                  }
+                }
                 const bookingCard = document.getElementById("fc-ag-booking-card");
                 if (bookingCard) bookingCard.scrollIntoView({behavior:"smooth",block:"start"});
               }
@@ -3808,7 +3747,7 @@ listMachineForm.addEventListener("submit", async function (event) {
 
           banner.hidden = false;
           banner.textContent = "Your " + req.equipment + " request (" + req.rentalType +
-            ") was submitted. Here are owners you can contact directly.";
+            ") details are ready. Choose an owner and press \"Book via Agreement\" to submit your booking.";
 
           if (req.agreementId) {
             const agreementInfo = document.createElement("p");
@@ -4180,9 +4119,12 @@ bookingForm.addEventListener('submit',async event=>{
   if(!response.ok||!data.ok)throw new Error(data.message||'Booking could not be submitted.');
   if(!data.agreement||!data.agreement._id||!data.agreement.agreementNumber)throw new Error('Booking saved, but the backend did not return an Agreement ID. Install the booking backend patch.');
   bookingMsg('Booking submitted. Agreement ID: '+data.agreement.agreementNumber+'. Status: Pending Owner Approval.');
-  el('agreementId').value=data.agreement._id;
-
-  await loadAgreementById(data.agreement._id);
+  el('agreementId').value=data.agreement.agreementNumber;
+  try{await loadAgreementById(data.agreement.agreementNumber);}
+  catch(_){
+   try{await loadAgreementById(data.agreement._id);el('agreementId').value=data.agreement.agreementNumber;}
+   catch(__){bookingMsg('Booking submitted. Agreement ID: '+data.agreement.agreementNumber+'. Press "Open Agreement" to view it.');}
+  }
  }catch(error){bookingMsg(error.message||'Unable to submit booking.');}
  finally{submit.disabled=false;submit.textContent='Submit Booking & Generate Agreement ID';}
 });
@@ -4191,10 +4133,12 @@ const readJson=async r=>{let d={};try{d=await r.json()}catch(_){}if(!r.ok||d.ok=
 async function loadAgreementById(id){
  el('agreementId').value=id;
  const d=await readJson(await api(''));
+ if(d.agreement&&d.agreement.agreementNumber)el('agreementId').value=d.agreement.agreementNumber;
  render(d.agreement);
  msg(d.message||'Booking agreement loaded. The owner approval status is shown below.');
 }
 
+const localDT=v=>{if(!v)return'';const d=new Date(v);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())};
 const patch=obj=>({method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(a){
@@ -4202,7 +4146,7 @@ function render(a){
  const verified=a.status==='auto_verified'&&a.appChecks?.status==='passed'&&!!a.certificate?.certificateNumber;
  const rejected=a.status==='rejected'||a.adminReview?.status==='rejected';
  const waitingOwner=a.status==='awaiting_owner_approval';
- const status=verified?'FarmConnect System-Verified — Certificate Ready':rejected?'Booking / Verification Rejected':waitingOwner?'Pending Owner Approval':a.status==='awaiting_meeting'?'Owner Approved — Complete Meeting and Rental Terms':a.status==='awaiting_signed_document'?'Awaiting Signed Documents':a.status==='awaiting_app_review'?'Pending FarmConnect Review':'Pending Agreement Progress';
+ const status=verified?'FarmConnect System-Verified — Certificate Ready':rejected?'Booking / Verification Rejected':waitingOwner?'Pending Owner Approval':a.status==='awaiting_meeting'?'Owner Approved — Complete Meeting and Rental Terms':a.status==='awaiting_signed_document'?'Awaiting Signed Documents':a.status==='awaiting_app_review'?'Pending FarmConnect Review':a.status==='awaiting_party_verification'?'Documents Uploaded — Waiting for the Other Party':a.status==='correction_required'?'Correction Required — Check Details and Re-upload':'Pending Agreement Progress';
  el('details').innerHTML=[
   `<p><b>Agreement ID:</b> ${safe(a.agreementNumber||a._id)}</p>`,
   `<p><b>Agreement status:</b> ${safe(a.status||'Pending')}</p>`,
@@ -4218,9 +4162,9 @@ function render(a){
  const agreementSteps=document.querySelectorAll('#fc-ag-workspace > .fc-ag-card');
  agreementSteps.forEach((card,index)=>{if(index>0 && index<agreementSteps.length-1){card.style.opacity=waitingOwner||rejected?'.48':'1';card.style.pointerEvents=waitingOwner||rejected?'none':'auto';}});
  el('certificateBtn').disabled=!verified;
- el('meetingAt').value=a.meeting?.scheduledAt?new Date(a.meeting.scheduledAt).toISOString().slice(0,16):'';
+ el('meetingAt').value=localDT(a.meeting?.scheduledAt);
  el('meetingLocation').value=a.meeting?.location||'';
- el('meetingCompleted').value=a.meeting?.completedAt?new Date(a.meeting.completedAt).toISOString().slice(0,16):'';
+ el('meetingCompleted').value=localDT(a.meeting?.completedAt);
  el('rentalType').value=a.rentalTerms?.rentalType||'Hourly Rental';
  el('rate').value=a.rentalTerms?.agreedRate??'';
  el('totalAmount').value=a.rentalTerms?.totalAmount??'';
@@ -4229,7 +4173,7 @@ function render(a){
  el('paymentTerms').value=a.rentalTerms?.paymentTerms||'';
  el('conditions').value=a.rentalTerms?.additionalConditions||'';
  const docs=a.signedDocuments||[];
- el('documents').innerHTML=docs.map(d=>`<p><b>${d.uploadedBy==='farmer'?'Farmer':'Machinery owner'} signed copy:</b> <a href="${safe(d.fileUrl)}" target="_blank" rel="noopener">${safe(d.originalName||'View uploaded document')}</a> <strong style="color:#17633b">Uploaded ✓</strong></p>`).join('')||'<p>No signed documents uploaded yet.</p>';
+ el('documents').innerHTML=docs.map(d=>`<p><b>${d.uploadedBy==='farmer'?'Farmer':'Machinery owner'} signed copy:</b> <a href="${safe(d.fileUrl)}" target="_blank" rel="noopener">${safe(d.originalName||'View uploaded document')}</a> · <a href="${safe(d.fileUrl)}?download=1">Download</a> <strong style="color:#17633b">Uploaded ✓</strong></p>`).join('')||'<p>No signed documents uploaded yet.</p>';
  const farmerDoc=docs.some(d=>d.uploadedBy==='farmer');
  const ownerDoc=docs.some(d=>d.uploadedBy==='owner');
  el('farmerUploadStatus').textContent=farmerDoc?'Uploaded ✓ — '+(docs.filter(d=>d.uploadedBy==='farmer').slice(-1)[0].originalName||'Signed document saved'):'Not uploaded yet.';
@@ -4262,7 +4206,19 @@ async function printAgreement(){
     // The returned agreement page has its own Print / Save as PDF button.
   }catch(e){if(printWindow && !printWindow.closed){printWindow.document.open();printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Print unavailable</title></head><body style="font:16px Arial;padding:30px"><h2>Could not prepare agreement</h2><p>'+String(e.message||e).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p><p>Close this tab and try again.</p></body></html>');printWindow.document.close()}msg(e.message||'Unable to prepare the agreement for printing.');}
 }
-el('printBtn').onclick=printAgreement;el('printSigned').onclick=printAgreement;
+if(el('printBtn'))el('printBtn').onclick=printAgreement;el('printSigned').onclick=printAgreement;
+async function downloadAgreementPdf(){
+ try{
+  if(!current)throw new Error('Open an agreement first.');
+  msg('Preparing agreement PDF…');
+  const r=await fetch(apiBase+'/api/agreements/'+encodeURIComponent(el('agreementId').value.trim())+'/agreement.pdf',{credentials:'same-origin'});
+  if(!r.ok){let m='The agreement PDF could not be generated.';try{const d=await r.json();m=d.message||m}catch(_){}throw new Error(m)}
+  const blob=await r.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(current.agreementNumber||'FarmConnect')+'-Machinery-Rental-Agreement.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  msg('Agreement PDF downloaded. Print it, have both parties sign, then upload the signed copies below.');
+ }catch(e){msg(e.message||'Unable to download the agreement PDF.')}
+}
+if(el('pdfBtn'))el('pdfBtn').onclick=downloadAgreementPdf;el('pdfSigned').onclick=downloadAgreementPdf;
+
 async function uploadCopy(role){
  const button=el(role==='farmer'?'uploadFarmerBtn':'uploadOwnerBtn');
  try{
@@ -4356,7 +4312,6 @@ el('certificateBtn').onclick=async()=>{try{if(!current)throw new Error('Open an 
   createTab.addEventListener('click', () => showPanel('create'));
   loginTab.addEventListener('click', () => showPanel('login'));
   $('fc-owner-go-create')?.addEventListener('click', () => showPanel('create'));
-
   const digits = value => String(value || '').replace(/\D/g, '');
   function message(id, value, isError = false) {
     const element = $(id);
@@ -4378,6 +4333,7 @@ el('certificateBtn').onclick=async()=>{try{if(!current)throw new Error('Open an 
 
   $('fc-owner-create-form')?.addEventListener('submit', async event => {
     event.preventDefault();
+    const form = event.currentTarget;
     const phone = digits($('fc-owner-create-phone')?.value);
     const password = $('fc-owner-new-password')?.value || '';
     const confirmPassword = $('fc-owner-confirm-password')?.value || '';
@@ -4386,7 +4342,7 @@ el('certificateBtn').onclick=async()=>{try{if(!current)throw new Error('Open an 
     if (password.length > 72) return message('fc-owner-create-message', 'Password must be no longer than 72 characters.', true);
     if (password !== confirmPassword) return message('fc-owner-create-message', 'New password and confirmation do not match.', true);
 
-    const button = event.submitter || event.currentTarget.querySelector('[type="submit"]');
+    const button = event.submitter || form.querySelector('[type="submit"]');
     setBusy(button, true, 'Creating...', 'Create Password');
     try {
       const result = await api('/api/owners/create-password', {
@@ -4394,7 +4350,7 @@ el('certificateBtn').onclick=async()=>{try{if(!current)throw new Error('Open an 
         body: JSON.stringify({ phone, password })
       });
       message('fc-owner-create-message', result.message || 'Password created. You can now log in.');
-      event.currentTarget.reset();
+      form.reset();
       showPanel('login');
       $('fc-owner-login-phone').value = phone;
       $('fc-owner-login-password').focus();
